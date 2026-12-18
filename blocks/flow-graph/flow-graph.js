@@ -190,7 +190,7 @@ const FLOWS = {
       ['reader', 'USER', 760, 180, 'Reader', '/api/blob/{id} with the token, or a signed URL'],
     ],
     edges: [
-      ['author', 'leader', 'DATA', 'signed write + file'],
+      ['author', 'leader', 'DATA', 'write + file'],
       ['leader', 'blobs', 'DATA', 'store file'],
       ['leader', 'consensus', 'CONTROL', 'propose'],
       ['consensus', 'members', 'CONTROL', 'replicate'],
