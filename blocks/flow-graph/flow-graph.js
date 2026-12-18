@@ -158,10 +158,10 @@ const FLOWS = {
     nodes: [
       ['user', 'USER', 70, 180, 'Author', 'Signs the write (EIP-712)'],
       ['metamask', 'WALLET', 200, 180, 'Wallet', 'Sends the settlement transaction'],
-      ['contract', 'CONTRACT', 380, 180, 'ValidatorPaymentV5', 'settleWrite or settleDelete for the proposal id'],
+      ['contract', 'CONTRACT', 360, 180, 'ValidatorPaymentV5', 'settleWrite or settleDelete for the proposal id'],
       ['event', 'ETHEREUM', 520, 100, 'ProposalSettledV5', 'Chain-backed modes only; mock mode simulates it'],
-      ['validators', 'VALIDATOR', 520, 260, 'Validators', 'Read the settlement event'],
-      ['authorize', 'SIGNATURE', 680, 180, 'Write admitted', 'Settlement matches the proposal id'],
+      ['validators', 'VALIDATOR', 650, 100, 'Validators', 'Read the settlement event'],
+      ['authorize', 'SIGNATURE', 770, 230, 'Write admitted', 'Settlement matches the proposal id'],
     ],
     edges: [
       ['user', 'metamask', 'CONTROL', 'sign'],
