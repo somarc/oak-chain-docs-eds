@@ -25,14 +25,14 @@
   <text x="50" y="126" class="lane-title">Lane A: Client &amp; Experience Surfaces (Ingress / Consumption)</text>
 
   <rect class="box" x="60" y="145" width="220" height="96" fill="#a5d8ff" stroke="#1971c2"/>
-  <text x="170" y="182" text-anchor="middle" class="label">EDS Operations Dashboard</text>
-  <text x="170" y="203" text-anchor="middle" class="sublabel">oak-chain-dashboard-eds</text>
-  <text x="170" y="222" text-anchor="middle" class="sublabel">ops telemetry + queue status</text>
+  <text x="170" y="182" text-anchor="middle" class="label">Validator Ops UI</text>
+  <text x="170" y="203" text-anchor="middle" class="sublabel">validator-local, token sign-in</text>
+  <text x="170" y="222" text-anchor="middle" class="sublabel">/, /explorer, /console</text>
 
   <rect class="box" x="310" y="145" width="260" height="96" fill="#a5d8ff" stroke="#1971c2"/>
   <text x="440" y="182" text-anchor="middle" class="label">EDS Content Supply Chain UI</text>
   <text x="440" y="203" text-anchor="middle" class="sublabel">oak-content-supply-chain-web</text>
-  <text x="440" y="222" text-anchor="middle" class="sublabel">authoring + publish orchestration</text>
+  <text x="440" y="222" text-anchor="middle" class="sublabel">work in progress</text>
 
   <rect class="box" x="610" y="145" width="220" height="96" fill="#d0bfff" stroke="#7048e8"/>
   <text x="720" y="182" text-anchor="middle" class="label">Oak Chain SDK Clients</text>
@@ -47,7 +47,7 @@
   <rect class="box" x="1130" y="145" width="410" height="96" fill="#e2e8f0" stroke="#64748b"/>
   <text x="1335" y="182" text-anchor="middle" class="label">Read Consumers</text>
   <text x="1335" y="203" text-anchor="middle" class="sublabel">dashboards, workers, indexers, downstream APIs</text>
-  <text x="1335" y="222" text-anchor="middle" class="sublabel">consume /api/explore, events, queue, consensus endpoints</text>
+  <text x="1335" y="222" text-anchor="middle" class="sublabel">token-authenticated explorer, events, queue, consensus routes</text>
 
   <rect x="30" y="300" width="1540" height="270" class="lane"/>
   <text x="50" y="326" class="lane-title">Lane B: Content Supply Chain &amp; API Contract</text>
@@ -58,11 +58,11 @@
 
   <rect class="box" x="310" y="350" width="220" height="90" fill="#a5d8ff" stroke="#1971c2"/>
   <text x="420" y="387" text-anchor="middle" class="label">2. Normalize &amp; Validate</text>
-  <text x="420" y="408" text-anchor="middle" class="sublabel">schema, auth, namespace, CID refs</text>
+  <text x="420" y="408" text-anchor="middle" class="sublabel">token, signature, envelope, namespace</text>
 
   <rect class="box" x="560" y="350" width="220" height="90" fill="#ffa8a8" stroke="#c92a2a"/>
   <text x="670" y="387" text-anchor="middle" class="label">3. Proposal Enqueue</text>
-  <text x="670" y="408" text-anchor="middle" class="sublabel">/v1/proposals/queue + durability class</text>
+  <text x="670" y="408" text-anchor="middle" class="sublabel">verified, then released to consensus</text>
 
   <rect class="box" x="810" y="350" width="230" height="90" fill="#ffa8a8" stroke="#c92a2a"/>
   <text x="925" y="387" text-anchor="middle" class="label">4. Consensus Execute</text>
@@ -73,11 +73,11 @@
   <text x="1180" y="408" text-anchor="middle" class="sublabel">Oak segment/TAR state update</text>
 
   <rect class="box" x="1320" y="350" width="220" height="90" fill="#ffec99" stroke="#f08c00"/>
-  <text x="1430" y="387" text-anchor="middle" class="label">6. CID Mapping</text>
-  <text x="1430" y="408" text-anchor="middle" class="sublabel">binary refs tracked, payload off-chain</text>
+  <text x="1430" y="387" text-anchor="middle" class="label">6. Blob Store</text>
+  <text x="1430" y="408" text-anchor="middle" class="sublabel">bytes stored by SHA-256 blob id</text>
 
   <rect class="box" x="250" y="465" width="450" height="84" fill="#e2e8f0" stroke="#64748b"/>
-  <text x="475" y="499" text-anchor="middle" class="label">Read Path A: /api/explore + wallet namespace traversal</text>
+  <text x="475" y="499" text-anchor="middle" class="label">Read Path A: /v1/explorer/* + wallet namespace traversal</text>
   <text x="475" y="520" text-anchor="middle" class="sublabel">for applications, explorers, and ingestion verifiers</text>
 
   <rect class="box" x="740" y="465" width="450" height="84" fill="#e2e8f0" stroke="#64748b"/>
@@ -104,31 +104,31 @@
 
   <rect class="box" x="1030" y="640" width="250" height="120" fill="#ffc9c9" stroke="#e03131"/>
   <text x="1155" y="680" text-anchor="middle" class="label">Smart Contracts</text>
-  <text x="1155" y="702" text-anchor="middle" class="sublabel">payment verification</text>
-  <text x="1155" y="722" text-anchor="middle" class="sublabel">durability/finality policy hooks</text>
+  <text x="1155" y="702" text-anchor="middle" class="sublabel">settlement events (ValidatorPaymentV5)</text>
+  <text x="1155" y="722" text-anchor="middle" class="sublabel">chain-backed modes; mock simulates</text>
 
   <rect class="box" x="1320" y="640" width="220" height="120" fill="#ffec99" stroke="#f08c00"/>
-  <text x="1430" y="680" text-anchor="middle" class="label">IPFS Binary Layer</text>
-  <text x="1430" y="702" text-anchor="middle" class="sublabel">validator IPFS nodes hold bytes</text>
-  <text x="1430" y="722" text-anchor="middle" class="sublabel">consensus carries blob ID + CID</text>
+  <text x="1430" y="680" text-anchor="middle" class="label">Validator Blob Store</text>
+  <text x="1430" y="702" text-anchor="middle" class="sublabel">shared dir, S3, R2 or Azure Blob</text>
+  <text x="1430" y="722" text-anchor="middle" class="sublabel">consensus carries the blob id</text>
 
   <rect x="30" y="830" width="1540" height="250" class="lane"/>
   <text x="50" y="856" class="lane-title">Lane D: Separation of Concerns, Boundaries, and Operational Signals</text>
 
   <rect x="60" y="890" width="500" height="150" class="boundary"/>
-  <text x="80" y="913" class="flow">Boundary 1: Experience &amp; App Surface (EDS apps, SDK, Connector)</text>
+  <text x="80" y="913" class="flow">Boundary 1: Experience &amp; App Surface (apps, SDK, Connector)</text>
   <text x="80" y="937" class="flow">Concern: UX, authoring workflows, integration adapters</text>
   <text x="80" y="961" class="flow">Not responsible for: consensus ordering, finality truth, compaction safety</text>
 
   <rect x="590" y="890" width="520" height="150" class="boundary"/>
   <text x="610" y="913" class="flow">Boundary 2: Validator Truth Plane (consensus + storage)</text>
   <text x="610" y="937" class="flow">Concern: deterministic apply, replication, durable state transitions</text>
-  <text x="610" y="961" class="flow">Primary APIs: /v1/proposals/*, /v1/consensus/*, /v1/gc/*, /api/explore</text>
+  <text x="610" y="961" class="flow">Primary APIs: /v1/proposals/*, /v1/consensus/*, /v1/gc/*, /v1/explorer/*</text>
 
   <rect x="1140" y="890" width="400" height="150" class="boundary"/>
-  <text x="1160" y="913" class="flow">Boundary 3: Settlement &amp; Content Addressing</text>
-  <text x="1160" y="937" class="flow">Concern: payment verification + off-chain binary integrity linkage</text>
-  <text x="1160" y="961" class="flow">Systems: Ethereum contracts, IPFS, validator CID references</text>
+  <text x="1160" y="913" class="flow">Boundary 3: Settlement &amp; Binary Integrity</text>
+  <text x="1160" y="937" class="flow">Concern: settlement verification + SHA-256 binary integrity</text>
+  <text x="1160" y="961" class="flow">Systems: Ethereum contracts, validator blob store, blob ids</text>
 
   <path class="line" d="M170 241 L170 350"/>
   <text x="178" y="310" class="flow">Write path entry</text>
@@ -167,19 +167,19 @@
   <text x="190" y="1228" text-anchor="middle" class="sublabel">front-door quality gate</text>
 
   <rect class="box" x="350" y="1145" width="300" height="120" fill="#d0bfff" stroke="#7048e8"/>
-  <text x="500" y="1186" text-anchor="middle" class="label">oak-chain-edge-worker + io</text>
+  <text x="500" y="1186" text-anchor="middle" class="label">oak-chain-edge-worker</text>
   <text x="500" y="1208" text-anchor="middle" class="sublabel">worker APIs + edge event fan-out</text>
   <text x="500" y="1228" text-anchor="middle" class="sublabel">integration-grade delivery bridge</text>
 
   <rect class="box" x="680" y="1145" width="240" height="120" fill="#b2f2bb" stroke="#2f9e44"/>
-  <text x="800" y="1186" text-anchor="middle" class="label">oak-meta</text>
-  <text x="800" y="1208" text-anchor="middle" class="sublabel">schema + metadata contracts</text>
-  <text x="800" y="1228" text-anchor="middle" class="sublabel">cross-service consistency</text>
+  <text x="800" y="1186" text-anchor="middle" class="label">oak-chain-infra</text>
+  <text x="800" y="1208" text-anchor="middle" class="sublabel">validator lifecycle + fixtures</text>
+  <text x="800" y="1228" text-anchor="middle" class="sublabel">local cluster automation</text>
 
   <rect class="box" x="950" y="1145" width="310" height="120" fill="#ffec99" stroke="#f08c00"/>
-  <text x="1105" y="1186" text-anchor="middle" class="label">oak-magnum-oakus</text>
-  <text x="1105" y="1208" text-anchor="middle" class="sublabel">experimental orchestration + tooling</text>
-  <text x="1105" y="1228" text-anchor="middle" class="sublabel">kept outside critical-path consensus</text>
+  <text x="1105" y="1186" text-anchor="middle" class="label">OpenAPI contracts</text>
+  <text x="1105" y="1208" text-anchor="middle" class="sublabel">validator source + /ops/v1</text>
+  <text x="1105" y="1228" text-anchor="middle" class="sublabel">live route list: /v1/index</text>
 
   <path class="line" d="M610 1060 L190 1060 L190 1145"/>
   <path class="line" d="M610 1060 L500 1060 L500 1145"/>
