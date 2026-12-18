@@ -8,6 +8,8 @@
 
 **2026-11-02, owner approvals:** publish the rewritten `/guide/aem-integration` as the official AEM 6.5 LTS path (read-only `/oak-chain` mount from `oak-chain-connector/mount`), then its validator-GC and maintenance update; publish the matching AEM corrections on `/faq`, `/how-it-works`, `/architecture`, `/guide/consensus`, `/guide/content-consumption`, `/status`, `/`, `/guide/`, `/thesis` and `/nav`; and correct the flow-graph labels that named the AEM Connector as a write path.
 
+**2026-12-18, owner approval:** publish the docs-audit corrections on 21 pages (`/`, `/how-it-works`, `/architecture`, `/status`, `/faq`, `/thesis`, `/guide/`, `/guide/quickstart`, `/guide/api`, `/guide/auth`, `/guide/testnet`, `/guide/smart-contract`, `/guide/paths`, `/guide/aem-integration`, `/guide/binaries`, `/guide/content-consumption`, `/guide/consensus`, `/operators/`, `/operators/write-pipeline`, `/operators/segment-gc`, `/operators/reports/2026-02-07-overnight-finalization-gap`), checked against jackrabbit-oak trunk `45e8688709` (IPFS removed, validator token required, EIP-712 admission envelope, OSGi `.cfg.json` configuration), and merge PR #9 (flow graphs and system map) with them.
+
 The x402 evidence list below no longer gates publication; it remains the bar for any page that claims paid actions over HTTP 402 are implemented. `/status` is where demonstrated versus not-yet-validated work is stated.
 
 **Recorded drift:** on 2026-10-24 between 14:55 and 14:57 GMT, 16 pages and `/nav` were republished to live while this gate was closed (admin status `live.lastModified`). Their live content is identical to preview; the operator is unknown.
