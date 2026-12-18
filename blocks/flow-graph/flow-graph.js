@@ -30,7 +30,7 @@ const NODE_TYPES = {
   OAK_STORE: { icon: 'O', color: IVORY },
   ETHEREUM: { icon: '⟠', color: BRASS },
   CONTRACT: { icon: 'SC', color: BRASS },
-  IPFS: { icon: 'IP', color: IVORY },
+  BLOB: { icon: 'BL', color: IVORY },
   SEGMENT: { icon: 'S', color: IVORY_MUTED },
   CONTENT: { icon: 'D', color: IVORY },
   SIGNATURE: { icon: 'SIG', color: BRASS },
@@ -51,6 +51,7 @@ const EDGE_COLORS = {
 
 const FLOW_WIDTHS = {
   architecture: 800,
+  'binary-storage': 850,
   consensus: 700,
   'proposal-flow': 1050,
   'gc-overview': 900,
@@ -76,23 +77,23 @@ const FLOWS = {
       ['http', 'CONSENSUS', 280, 260, 'HTTP mount', 'HTTP segment transfer'],
       ['validators2', 'VALIDATOR', 480, 260, 'Validators', 'Same cluster, different access'],
       ['label2', 'CONTENT', 680, 260, 'Model 2', 'AEM 6.5 LTS (read-only)', 20],
-      ['ipfs', 'IPFS', 280, 170, 'IPFS', 'Validator node, or author node by CID; consensus stores the blob ID and CID'],
+      ['blobs', 'BLOB', 280, 170, 'Blob store', 'Shared directory, S3, R2 or Azure Blob; addressed by SHA-256'],
     ],
     edges: [
       ['eds', 'validators1', 'DATA', 'HTTPS API'],
       ['validators1', 'ethereum1', 'PAYMENT', 'verify'],
       ['aem', 'http', 'DATA', 'mount'],
       ['http', 'validators2', 'DATA', 'segments'],
-      ['validators1', 'ipfs', 'ASYNC', 'CID'],
-      ['validators2', 'ipfs', 'ASYNC', 'CID'],
+      ['validators1', 'blobs', 'ASYNC', 'blob id'],
+      ['validators2', 'blobs', 'ASYNC', 'blob id'],
     ],
     sequence: [
       [['eds', 'validators1', BRASS]],
       [['validators1', 'ethereum1', BRASS]],
-      [['validators1', 'ipfs', IVORY]],
+      [['validators1', 'blobs', IVORY]],
       [['aem', 'http', BRASS]],
       [['http', 'validators2', BRASS]],
-      [['validators2', 'ipfs', IVORY]],
+      [['validators2', 'blobs', IVORY]],
     ],
   },
   'aem-integration': {
@@ -179,32 +180,29 @@ const FLOWS = {
       [['validators', 'authorize', BRASS_LIGHT]],
     ],
   },
-  ipfs: {
+  'binary-storage': {
     nodes: [
-      ['binary', 'CONTENT', 70, 180, 'Binary Asset', 'Image, PDF, video uploaded'],
-      ['author', 'AUTHOR', 200, 180, 'Author IPFS', 'Author runs local IPFS node'],
-      ['pin', 'IPFS', 350, 100, 'Pin Locally', 'Binary pinned to author node'],
-      ['cid', 'SEGMENT', 350, 260, 'CID Generated', 'Content-addressed hash'],
-      ['oak', 'OAK_STORE', 520, 180, 'Oak Reference', 'CID stored as blob reference'],
-      ['dht', 'IPFS', 680, 100, 'DHT Announce', 'CID announced to network'],
-      ['retrieve', 'USER', 680, 260, 'Global Retrieve', 'Anyone can fetch via CID'],
+      ['author', 'AUTHOR', 70, 180, 'Author', 'Signs the write; the file is attached'],
+      ['leader', 'VALIDATOR', 240, 180, 'Leader', 'Checks the file against its signed SHA-256'],
+      ['blobs', 'BLOB', 420, 90, 'Blob store', 'Shared directory, S3, R2 or Azure Blob'],
+      ['consensus', 'CONSENSUS', 420, 270, 'Consensus', 'Orders the write with its blob id'],
+      ['members', 'VALIDATOR', 600, 270, 'Every validator', 'Records jcr:blobId on the node'],
+      ['reader', 'USER', 760, 180, 'Reader', '/api/blob/{id} with the token, or a signed URL'],
     ],
     edges: [
-      ['binary', 'author', 'DATA', 'upload'],
-      ['author', 'pin', 'CONTROL', 'ipfs add'],
-      ['author', 'cid', 'DATA', 'hash'],
-      ['pin', 'oak', 'ASYNC', 'reference'],
-      ['cid', 'oak', 'DATA', 'store CID'],
-      ['oak', 'dht', 'ASYNC', 'announce'],
-      ['dht', 'retrieve', 'DATA', 'discover'],
-      ['cid', 'retrieve', 'CONTROL', 'address'],
+      ['author', 'leader', 'DATA', 'signed write + file'],
+      ['leader', 'blobs', 'DATA', 'store file'],
+      ['leader', 'consensus', 'CONTROL', 'propose'],
+      ['consensus', 'members', 'CONTROL', 'replicate'],
+      ['members', 'reader', 'ASYNC', 'blob id'],
+      ['blobs', 'reader', 'DATA', 'download'],
     ],
     sequence: [
-      [['binary', 'author', BRASS]],
-      [['author', 'pin', BRASS_LIGHT], ['author', 'cid', BRASS]],
-      [['pin', 'oak', IVORY], ['cid', 'oak', BRASS]],
-      [['oak', 'dht', IVORY]],
-      [['dht', 'retrieve', BRASS], ['cid', 'retrieve', BRASS_LIGHT]],
+      [['author', 'leader', BRASS]],
+      [['leader', 'blobs', BRASS_LIGHT]],
+      [['leader', 'consensus', BRASS]],
+      [['consensus', 'members', BRASS_LIGHT]],
+      [['members', 'reader', IVORY], ['blobs', 'reader', BRASS]],
     ],
   },
   consensus: {
@@ -242,12 +240,12 @@ const FLOWS = {
       ['validator2', 'VALIDATOR', 110, 310, 'Validator 2', 'Raft consensus node (Follower)'],
       ['validator1', 'VALIDATOR', 290, 190, 'Validator 1', 'Raft consensus node (Leader): stores binaries, verifies payment in its queue, orders the log'],
       ['validator3', 'VALIDATOR', 470, 190, 'Validator 3', 'Raft consensus node (Follower)'],
-      ['ipfs', 'IPFS', 470, 310, 'IPFS', 'Binary stored by the leader before the write is ordered'],
+      ['blobs', 'BLOB', 470, 310, 'Blob store', 'Binary stored by the leader before the write is ordered'],
       ['eds', 'CONTENT', 650, 190, 'Edge Delivery', 'CDN delivery of committed content'],
     ],
     edges: [
       ['sling', 'validator1', 'DATA', 'write'],
-      ['validator1', 'ipfs', 'DATA', 'store binary'],
+      ['validator1', 'blobs', 'DATA', 'store binary'],
       ['metamask', 'ethereum', 'PAYMENT', 'pay'],
       ['ethereum', 'validator1', 'ASYNC', 'verify'],
       ['validator1', 'validator2', 'CONTROL', 'replicate'],
@@ -256,7 +254,7 @@ const FLOWS = {
     ],
     sequence: [
       [['sling', 'validator1', BRASS]],
-      [['validator1', 'ipfs', IVORY]],
+      [['validator1', 'blobs', IVORY]],
       [['metamask', 'ethereum', BRASS]],
       [['ethereum', 'validator1', IVORY]],
       [['validator1', 'validator2', BRASS_LIGHT], ['validator1', 'validator3', BRASS_LIGHT]],
@@ -468,33 +466,33 @@ const FLOWS = {
   },
   'binary-flow': {
     nodes: [
-      ['oakchain', 'OAK_STORE', 70, 200, 'Oak-Chain', 'Source of truth: CIDs (46 bytes)'],
-      ['cid', 'SIGNATURE', 220, 120, 'CID', 'Content-addressed hash (provenance)'],
-      ['author_storage', 'IPFS', 220, 280, 'Author Storage', 'IPFS, Azure Blob, or Pinata'],
-      ['binary', 'CONTENT', 400, 200, 'Binary (5MB)', 'Actual file content'],
-      ['edge', 'CDN', 580, 200, 'Edge CDN', 'Cloudflare R2, Fastly, etc.'],
-      ['user', 'USER', 750, 200, 'End User', 'Verifies CID against oak-chain'],
-      ['verify', 'SIGNATURE', 750, 100, 'Verify', 'Hash binary = CID?'],
+      ['oakchain', 'OAK_STORE', 70, 200, 'Oak Chain', 'The node records jcr:blobId'],
+      ['blobid', 'SIGNATURE', 220, 110, 'Blob id', 'SHA-256 of the file, plus its length'],
+      ['blobs', 'BLOB', 220, 290, 'Blob store', 'Shared directory, S3, R2 or Azure Blob'],
+      ['binary', 'CONTENT', 400, 200, 'Binary', 'The file the wallet signed'],
+      ['api', 'VALIDATOR', 580, 200, '/api/blob/{id}', 'Validator token or signed URL'],
+      ['user', 'USER', 750, 200, 'Reader', 'Downloads the file'],
+      ['verify', 'SIGNATURE', 750, 100, 'Verify', 'SHA-256 of the file = blob id?'],
     ],
     edges: [
-      ['oakchain', 'cid', 'DATA', 'stores'],
-      ['oakchain', 'author_storage', 'ASYNC', 'references'],
-      ['author_storage', 'binary', 'DATA', 'hosts'],
-      ['cid', 'binary', 'CONTROL', 'addresses'],
-      ['binary', 'edge', 'DATA', 'cache'],
-      ['edge', 'user', 'DATA', 'serve'],
+      ['oakchain', 'blobid', 'DATA', 'records'],
+      ['oakchain', 'blobs', 'ASYNC', 'references'],
+      ['blobs', 'binary', 'DATA', 'stores'],
+      ['blobid', 'binary', 'CONTROL', 'addresses'],
+      ['binary', 'api', 'DATA', 'serve'],
+      ['api', 'user', 'DATA', 'download'],
       ['user', 'verify', 'CONTROL', 'hash'],
-      ['cid', 'verify', 'ASYNC', 'compare'],
+      ['blobid', 'verify', 'ASYNC', 'compare'],
     ],
     sequence: [
-      [['oakchain', 'cid', BRASS_LIGHT]],
-      [['oakchain', 'author_storage', IVORY]],
-      [['author_storage', 'binary', BRASS]],
-      [['cid', 'binary', BRASS_LIGHT]],
-      [['binary', 'edge', BRASS]],
-      [['edge', 'user', IVORY]],
+      [['oakchain', 'blobid', BRASS_LIGHT]],
+      [['oakchain', 'blobs', IVORY]],
+      [['blobs', 'binary', BRASS]],
+      [['blobid', 'binary', BRASS_LIGHT]],
+      [['binary', 'api', BRASS]],
+      [['api', 'user', IVORY]],
       [['user', 'verify', BRASS_LIGHT]],
-      [['cid', 'verify', IVORY]],
+      [['blobid', 'verify', IVORY]],
     ],
   },
   'validator-auth': {
@@ -628,7 +626,11 @@ function svgEl(name, attrs = {}, text = null) {
   return el;
 }
 
-function renderFlow(container, flowName) {
+// Former flow names that pages may still author; they render the flow that replaced them.
+const FLOW_ALIASES = { ipfs: 'binary-storage' };
+
+function renderFlow(container, authoredName) {
+  const flowName = FLOW_ALIASES[authoredName] || authoredName;
   const flow = FLOWS[flowName];
   if (!flow) {
     container.textContent = `Unknown flow: ${flowName}`;
