@@ -488,7 +488,7 @@ const FLOWS = {
       ['mapper', 'CONTENT', 370, 110, 'Mapping Rules', 'Shape types first; objects → nodes'],
       ['jcr', 'OAK_STORE', 520, 110, 'Record', 'nt:unstructured, with jcr:title'],
       ['props', 'CONTENT', 700, 60, 'Properties', 'Typed scalars + one-type arrays', 22],
-      ['children', 'CONTENT', 700, 160, 'Child Nodes', 'Nested objects, up to 4 levels', 22],
+      ['children', 'CONTENT', 700, 160, 'Child Nodes', 'Nested objects, 3 levels below the record', 22],
       ['wallet', 'WALLET', 70, 300, 'Wallet', '0x...'],
       ['org', 'AUTHOR', 220, 300, 'Organization', 'Brand scope'],
       ['ctype', 'CONTENT', 370, 300, 'Content Type', 'Its genesis shape picks the collection'],
