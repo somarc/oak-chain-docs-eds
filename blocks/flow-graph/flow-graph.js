@@ -184,7 +184,7 @@ const FLOWS = {
       ['leader', 'VALIDATOR', 240, 180, 'Leader', 'Checks the file against its signed SHA-256'],
       ['blobs', 'BLOB', 420, 90, 'Blob store', 'Shared directory, S3, R2 or Azure Blob'],
       ['consensus', 'CONSENSUS', 420, 270, 'Consensus', 'Orders the write with its blob id'],
-      ['members', 'VALIDATOR', 600, 270, 'Every validator', 'Records jcr:blobId on the node'],
+      ['members', 'VALIDATOR', 600, 270, 'Every validator', 'Writes the record with an nt:file child, file'],
       ['reader', 'USER', 760, 180, 'Reader', '/api/blob/{id} with the token, or a signed URL'],
     ],
     edges: [
@@ -427,7 +427,7 @@ const FLOWS = {
   },
   'binary-flow': {
     nodes: [
-      ['oakchain', 'OAK_STORE', 70, 200, 'Oak Chain', 'The node records jcr:blobId'],
+      ['oakchain', 'OAK_STORE', 70, 200, 'Oak Chain', 'The record\'s file child references the blob'],
       ['blobid', 'SIGNATURE', 220, 110, 'Blob id', 'SHA-256 of the file, plus its length'],
       ['blobs', 'BLOB', 220, 290, 'Blob store', 'Shared directory, S3, R2 or Azure Blob'],
       ['binary', 'CONTENT', 400, 200, 'Binary', 'The file the wallet signed'],
@@ -483,18 +483,18 @@ const FLOWS = {
   },
   'json-to-jcr': {
     nodes: [
-      ['json', 'CONTENT', 70, 110, 'message JSON', 'Raw JSON payload'],
-      ['parser', 'SEGMENT', 220, 110, 'JSON Parser', 'Parse + validate'],
-      ['mapper', 'CONTENT', 370, 110, 'Mapping Rules', 'Scalars → props, objects → nodes'],
-      ['jcr', 'OAK_STORE', 520, 110, 'JCR Node', 'Materialized content node'],
-      ['props', 'CONTENT', 700, 60, 'Properties', 'Scalars + arrays of scalars', 22],
-      ['children', 'CONTENT', 700, 160, 'Child Nodes', 'Objects + arrays of objects', 22],
+      ['json', 'CONTENT', 70, 110, 'message JSON', '{"title": ..., "payload": {...}}'],
+      ['parser', 'SEGMENT', 220, 110, 'JSON Parser', 'Parse; check names and declared types'],
+      ['mapper', 'CONTENT', 370, 110, 'Mapping Rules', 'Shape types first; objects → nodes'],
+      ['jcr', 'OAK_STORE', 520, 110, 'Record', 'nt:unstructured, with jcr:title'],
+      ['props', 'CONTENT', 700, 60, 'Properties', 'Typed scalars + one-type arrays', 22],
+      ['children', 'CONTENT', 700, 160, 'Child Nodes', 'Nested objects, up to 4 levels', 22],
       ['wallet', 'WALLET', 70, 300, 'Wallet', '0x...'],
       ['org', 'AUTHOR', 220, 300, 'Organization', 'Brand scope'],
-      ['ctype', 'CONTENT', 370, 300, 'Content Type', 'page, asset, ...'],
-      ['time', 'TRANSACTION', 520, 300, 'Timestamp', 'contentType-{timestamp}'],
-      ['path', 'SEGMENT', 670, 300, 'Path Builder', 'Shard + wallet + org'],
-      ['pathOut', 'OAK_STORE', 820, 300, 'Content Path', '/oak-chain/.../content/*', 24],
+      ['ctype', 'CONTENT', 370, 300, 'Content Type', 'Its genesis shape picks the collection'],
+      ['time', 'TRANSACTION', 520, 300, 'Record Name', '{contentType}-{createdAt}-{id8}'],
+      ['path', 'SEGMENT', 670, 300, 'Path Builder', 'Shard + wallet + org + collection'],
+      ['pathOut', 'OAK_STORE', 820, 300, 'Content Path', '/oak-chain/.../content/{collection}/*', 24],
     ],
     edges: [
       ['json', 'parser', 'DATA', 'parse'],
