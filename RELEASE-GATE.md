@@ -16,6 +16,8 @@
 
 **2026-12-19, owner approval ("Publish after the genesis 2.4.1 fix lands"):** publish the genesis 2.4.1 follow-up on `/guide/binaries`, `/guide/content-consumption`, `/guide/paths` and `/operators/` (blob id read from `jcr:data` on a record's `file/jcr:content` node and percent-encoded in URLs, inline ids answered by `download-url`, `2.4.1` on trunk), checked against jackrabbit-oak trunk `009762d9f9` after the live check on the local three-validator cluster passed 64 of 64.
 
+**2026-12-19, under the same owner approvals:** publish the inline-blob-id correction on `/guide/binaries` and `/guide/content-consumption`: an id starting with `0x` is the content itself and is decoded rather than requested, because near 4 KB it no longer fits in a URL (`414 URI Too Long`, found live on trunk `009762d9f9`); inline limits are the data stores' defaults (4,096 bytes for `file`, 16 KB for S3, R2 and Azure).
+
 The x402 evidence list below no longer gates publication; it remains the bar for any page that claims paid actions over HTTP 402 are implemented. `/status` is where demonstrated versus not-yet-validated work is stated.
 
 **Recorded drift:** on 2026-10-24 between 14:55 and 14:57 GMT, 16 pages and `/nav` were republished to live while this gate was closed (admin status `live.lastModified`). Their live content is identical to preview; the operator is unknown.
